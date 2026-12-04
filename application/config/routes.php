@@ -49,6 +49,47 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'auth';
+$route['default_controller'] = 'home';
+
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+
+$route['ebooks'] = 'ebooks/index';
+$route['ebooks/(:num)'] = 'ebooks/read/$1';
+$route['ebooks/read/(:num)'] = 'ebooks/read/$1';
+
+$route['books'] = 'home/index';
+$route['books/(:num)'] = 'home/books/details/$1';
+
+$route['auth'] = 'admin/login/index';
+$route['admin'] = 'admin/dashboard/index';
+$route['admin/login'] = 'admin/login/index';
+$route['admin/login/logout'] = 'admin/login/logout';
+$route['admin/dashboard'] = 'admin/dashboard/index';
+
+$route['admin/books'] = 'admin/books/index';
+$route['admin/books/add'] = 'admin/books/add';
+$route['admin/books/edit/(:num)'] = 'admin/books/edit/$1';
+$route['admin/books/delete/(:num)'] = 'admin/books/delete/$1';
+
+$route['admin/members'] = 'admin/members/index';
+$route['admin/members/add'] = 'admin/members/add';
+$route['admin/members/edit/(:num)'] = 'admin/members/edit/$1';
+$route['admin/members/delete/(:num)'] = 'admin/members/delete/$1';
+
+$route['admin/bookissues'] = 'admin/bookissues/index';
+$route['admin/bookissues/issue'] = 'admin/bookissues/issue';
+$route['admin/bookissues/return_book/(:num)'] = 'admin/bookissues/return_book/$1';
+$route['admin/bookissues/overdue'] = 'admin/bookissues/overdue';
+
+$route['admin/ebooks'] = 'admin/ebooks/index';
+$route['admin/ebooks/add'] = 'admin/ebooks/add';
+$route['admin/ebooks/preview/(:num)'] = 'admin/ebooks/preview/$1';
+$route['admin/ebooks/delete/(:num)'] = 'admin/ebooks/delete/$1';
+
+$route['admin/reports'] = 'admin/reports/index';
+$route['admin/reports/fines'] = 'admin/reports/fines';
+$route['admin/reports/pay_fine/(:num)'] = 'admin/reports/pay_fine/$1';
+
+$route['admin/settings'] = 'admin/settings/index';

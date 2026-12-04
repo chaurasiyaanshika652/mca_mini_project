@@ -81,3 +81,34 @@ INSERT INTO `book_issues` (`book_id`, `member_id`, `issue_date`, `due_date`, `re
 (1, 1, DATE_SUB(CURDATE(), INTERVAL 3 DAY), DATE_ADD(CURDATE(), INTERVAL 4 DAY), NULL, 0.00, 0, 'issued'),
 (2, 2, DATE_SUB(CURDATE(), INTERVAL 15 DAY), DATE_SUB(CURDATE(), INTERVAL 8 DAY), NULL, 0.00, 0, 'issued'),
 (3, 3, DATE_SUB(CURDATE(), INTERVAL 20 DAY), DATE_SUB(CURDATE(), INTERVAL 13 DAY), DATE_SUB(CURDATE(), INTERVAL 10 DAY), 30.00, 1, 'returned');
+
+-- 5. eBooks Table
+CREATE TABLE IF NOT EXISTS `ebooks` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(200) NOT NULL,
+  `author` VARCHAR(150) NOT NULL,
+  `category` VARCHAR(100) NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `cover_image` VARCHAR(255) DEFAULT NULL,
+  `pdf_file` VARCHAR(255) NOT NULL,
+  `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. Settings Table
+CREATE TABLE IF NOT EXISTS `settings` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `library_name` VARCHAR(150) NOT NULL DEFAULT 'Smart Library',
+  `fine_per_day` DECIMAL(10,2) NOT NULL DEFAULT 10.00,
+  `default_issue_days` INT(11) NOT NULL DEFAULT 7,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `settings` (`id`, `library_name`, `fine_per_day`, `default_issue_days`) VALUES
+(1, 'Smart Library', 10.00, 7)
+ON DUPLICATE KEY UPDATE `library_name` = VALUES(`library_name`);
+
+
+
+
