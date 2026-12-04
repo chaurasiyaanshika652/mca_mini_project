@@ -31,9 +31,9 @@
                     <li class="nav-item">
                         <a class="nav-link <?= ($active_page ?? '') == 'home' ? 'active' : '' ?>" href="<?= base_url() ?>">Home</a>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link" href="<?= base_url('books') ?>">Books Collection</a>
-                    </li>
+                    </li> -->
                     <li class="nav-item">
                         <a class="nav-link <?= ($active_page ?? '') == 'ebooks' ? 'active' : '' ?>" href="<?= base_url('ebooks') ?>">eBooks</a>
                     </li>

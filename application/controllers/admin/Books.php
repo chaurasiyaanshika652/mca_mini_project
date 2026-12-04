@@ -15,6 +15,37 @@ class Books extends CI_Controller
         }
         $this->load->model('Book_model');
         $this->load->model('Issue_model');
+
+        if (!$this->db->field_exists('cover_image', 'books')) {
+            $this->db->query("ALTER TABLE books ADD COLUMN cover_image VARCHAR(255) DEFAULT NULL AFTER shelf_location");
+        }
+    }
+
+    private function _upload_cover()
+    {
+        if (empty($_FILES['cover_image']['name'])) {
+            return ['status' => TRUE, 'file_name' => NULL];
+        }
+
+        $upload_dir = FCPATH . 'uploads/book_covers/';
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0777, TRUE);
+        }
+
+        $this->load->library('upload');
+        $this->upload->initialize([
+            'upload_path'   => $upload_dir,
+            'allowed_types' => 'jpg|jpeg|png|webp',
+            'max_size'      => 5120,
+            'encrypt_name'  => TRUE
+        ]);
+
+        if ($this->upload->do_upload('cover_image')) {
+            $data = $this->upload->data();
+            return ['status' => TRUE, 'file_name' => $data['file_name']];
+        }
+
+        return ['status' => FALSE, 'error' => strip_tags($this->upload->display_errors())];
     }
 
     public function index()
@@ -77,19 +108,25 @@ class Books extends CI_Controller
             $this->form_validation->set_rules('total_copies', 'Total Copies', 'required|integer|greater_than[0]');
 
             if ($this->form_validation->run() === TRUE) {
-                $total_copies = (int) $this->input->post('total_copies');
-                $this->Book_model->insert([
-                    'title'            => $this->input->post('title', TRUE),
-                    'author'           => $this->input->post('author', TRUE),
-                    'isbn'             => $this->input->post('isbn', TRUE),
-                    'category'         => $this->input->post('category', TRUE),
-                    'total_copies'     => $total_copies,
-                    'available_copies' => $total_copies,
-                    'shelf_location'   => $this->input->post('shelf_location', TRUE)
-                ]);
+                $upload = $this->_upload_cover();
+                if (!$upload['status']) {
+                    $this->session->set_flashdata('error', 'Cover Upload Error: ' . $upload['error']);
+                } else {
+                    $total_copies = (int) $this->input->post('total_copies');
+                    $this->Book_model->insert([
+                        'title'            => $this->input->post('title', TRUE),
+                        'author'           => $this->input->post('author', TRUE),
+                        'isbn'             => $this->input->post('isbn', TRUE),
+                        'category'         => $this->input->post('category', TRUE),
+                        'total_copies'     => $total_copies,
+                        'available_copies' => $total_copies,
+                        'shelf_location'   => $this->input->post('shelf_location', TRUE),
+                        'cover_image'      => $upload['file_name']
+                    ]);
 
-                $this->session->set_flashdata('success', 'Book added successfully.');
-                redirect('admin/books');
+                    $this->session->set_flashdata('success', 'Book added successfully.');
+                    redirect('admin/books');
+                }
             }
         }
 
@@ -127,18 +164,31 @@ class Books extends CI_Controller
                 if ($new_total < $issued_count) {
                     $this->session->set_flashdata('error', 'Total copies cannot be less than currently issued copies (' . $issued_count . ').');
                 } else {
-                    $this->Book_model->update($id, [
-                        'title'            => $this->input->post('title', TRUE),
-                        'author'           => $this->input->post('author', TRUE),
-                        'isbn'             => $this->input->post('isbn', TRUE),
-                        'category'         => $this->input->post('category', TRUE),
-                        'total_copies'     => $new_total,
-                        'available_copies' => $new_total - $issued_count,
-                        'shelf_location'   => $this->input->post('shelf_location', TRUE)
-                    ]);
+                    $upload = $this->_upload_cover();
+                    if (!$upload['status']) {
+                        $this->session->set_flashdata('error', 'Cover Upload Error: ' . $upload['error']);
+                    } else {
+                        $update_data = [
+                            'title'            => $this->input->post('title', TRUE),
+                            'author'           => $this->input->post('author', TRUE),
+                            'isbn'             => $this->input->post('isbn', TRUE),
+                            'category'         => $this->input->post('category', TRUE),
+                            'total_copies'     => $new_total,
+                            'available_copies' => $new_total - $issued_count,
+                            'shelf_location'   => $this->input->post('shelf_location', TRUE)
+                        ];
 
-                    $this->session->set_flashdata('success', 'Book updated successfully.');
-                    redirect('admin/books');
+                        if (!empty($upload['file_name'])) {
+                            if (!empty($book->cover_image) && file_exists(FCPATH . 'uploads/book_covers/' . $book->cover_image)) {
+                                @unlink(FCPATH . 'uploads/book_covers/' . $book->cover_image);
+                            }
+                            $update_data['cover_image'] = $upload['file_name'];
+                        }
+
+                        $this->Book_model->update($id, $update_data);
+                        $this->session->set_flashdata('success', 'Book updated successfully.');
+                        redirect('admin/books');
+                    }
                 }
             }
         }
@@ -151,6 +201,11 @@ class Books extends CI_Controller
         if ($this->Issue_model->has_active_issue_for_book($id)) {
             $this->session->set_flashdata('error', 'Cannot delete book because copies are currently issued.');
             redirect('admin/books');
+        }
+
+        $book = $this->Book_model->get_by_id($id);
+        if ($book && !empty($book->cover_image) && file_exists(FCPATH . 'uploads/book_covers/' . $book->cover_image)) {
+            @unlink(FCPATH . 'uploads/book_covers/' . $book->cover_image);
         }
 
         $this->Book_model->delete($id);

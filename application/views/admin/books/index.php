@@ -91,8 +91,13 @@ $this->load->view('admin/layouts/sidebar');
                                 <tr>
                                     <td><?= $i++ ?></td>
                                     <td>
-                                        <div class="fw-bold"><?= html_escape($book->title) ?></div>
-                                        <small class="text-muted"><?= html_escape($book->author) ?></small>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="<?= !empty($book->cover_image) ? base_url('uploads/book_covers/' . $book->cover_image) : 'https://placehold.co/70x88?text=Book' ?>" class="book-mini" alt="Cover">
+                                            <div>
+                                                <div class="fw-bold"><?= html_escape($book->title) ?></div>
+                                                <small class="text-muted"><?= html_escape($book->author) ?></small>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td><code><?= html_escape($book->isbn) ?></code></td>
                                     <td><span class="badge bg-light text-dark border"><?= html_escape($book->category) ?></span></td>

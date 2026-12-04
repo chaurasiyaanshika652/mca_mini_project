@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS `books` (
   `total_copies` INT(11) NOT NULL DEFAULT 1,
   `available_copies` INT(11) NOT NULL DEFAULT 1,
   `shelf_location` VARCHAR(50) DEFAULT NULL,
+  `cover_image` VARCHAR(255) DEFAULT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

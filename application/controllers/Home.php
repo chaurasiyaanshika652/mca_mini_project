@@ -30,9 +30,9 @@ class Home extends CI_Controller
         $data['library'] = [
             'name'         => 'Smart Library',
             'description'  => 'Explore our library and discover thousands of books.',
-            'address'      => '',
-            'email'        => '',
-            'phone'        => '',
+            'address'      => 'Alambhagh, Lucknow',
+            'email'        => 'smartlibrary@gmail.com',
+            'phone'        => '+91-9999999999',
             'opening_time' => '09:00 AM',
             'closing_time' => '06:00 PM'
         ];

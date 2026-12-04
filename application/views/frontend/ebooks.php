@@ -70,9 +70,9 @@ $selected_category = $this->input->get('category', TRUE);
                                        type="radio"
                                        name="category"
                                        value="<?= html_escape($category->category) ?>"
-                                       id="cat<?= $category->id ?>"
+                                       id="cat<?= $category->id??"" ?>"
                                        <?= $selected_category == $category->category ? 'checked' : '' ?>>
-                                <label class="form-check-label" for="cat<?= $category->id ?>">
+                                <label class="form-check-label" for="cat<?= $category->id??"" ?>">
                                     <?= html_escape($category->category) ?>
                                 </label>
                             </div>
@@ -135,7 +135,7 @@ $selected_category = $this->input->get('category', TRUE);
                                 <div class="text-center mb-3">
                                     <img
                                         src="<?= !empty($ebook->cover_image)
-                                            ? base_url('uploads/ebook_covers/'.$ebook->cover_image)
+                                            ? base_url('uploads/covers/'.$ebook->cover_image)
                                             : 'https://placehold.co/200x280?text=eBook' ?>"
                                         class="ebook-cover"
                                         style="width:125px;height:165px"
@@ -155,7 +155,7 @@ $selected_category = $this->input->get('category', TRUE);
                                 </p>
 
                                 <p class="mb-3">
-                                    <?= html_escape(character_limiter(strip_tags($ebook->description ?? ''), 85)) ?>
+                                    <?= html_escape(strip_tags($ebook->description ?? '')) ?>
                                 </p>
 
                                 <div class="d-flex justify-content-between align-items-center mb-3">

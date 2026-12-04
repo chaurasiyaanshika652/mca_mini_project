@@ -198,7 +198,7 @@ $this->load->view('frontend/layouts/header', $data);
                     <div class="ebook-card">
                         <div class="d-flex gap-3">
                             <img src="<?= !empty($ebook->cover_image)
-                                ? base_url('uploads/ebook_covers/'.$ebook->cover_image)
+                                ? base_url('uploads/covers/'.$ebook->cover_image)
                                 : 'https://placehold.co/200x280?text=eBook' ?>"
                                 class="ebook-cover"
                                 alt="<?= html_escape($ebook->title) ?>">
@@ -263,23 +263,23 @@ $this->load->view('frontend/layouts/header', $data);
 
                 <p class="section-subtitle mt-4">
                     <i class="fas fa-map-marker-alt gold-text me-2"></i>
-                    <?= html_escape($library['address'] ?? '') ?>
+                    <?= html_escape($library['address'] ?? 'Alambhagh, Lucknow') ?>
                 </p>
 
                 <p class="section-subtitle">
                     <i class="fas fa-clock gold-text me-2"></i>
-                    <?= html_escape($library['opening_time'] ?? '') ?>
+                    <?= html_escape($library['opening_time'] ?? '9:00 AM') ?>
                     - <?= html_escape($library['closing_time'] ?? '') ?>
                 </p>
 
                 <p class="section-subtitle">
                     <i class="fas fa-envelope gold-text me-2"></i>
-                    <?= html_escape($library['email'] ?? '') ?>
+                    <?= html_escape($library['email'] ?? 'smartlibrary@gmail.com') ?>
                 </p>
 
                 <p class="section-subtitle">
                     <i class="fas fa-phone gold-text me-2"></i>
-                    <?= html_escape($library['phone'] ?? '') ?>
+                    <?= html_escape($library['phone'] ?? '+91-9999999999') ?>
                 </p>
             </div>
         </div>

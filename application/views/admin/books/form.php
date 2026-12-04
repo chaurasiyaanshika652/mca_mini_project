@@ -24,7 +24,7 @@ $this->load->view('admin/layouts/sidebar');
         <?= validation_errors('<div class="alert alert-danger py-2 small">', '</div>') ?>
 
         <div class="panel" style="max-width: 720px; height:auto;">
-            <?= form_open($book ? 'admin/books/edit/' . $book->id : 'admin/books/add') ?>
+            <?= form_open_multipart($book ? 'admin/books/edit/' . $book->id : 'admin/books/add') ?>
                 <div class="row">
                     <div class="col-md-12 mb-3">
                         <label class="form-label small fw-semibold">Book Title *</label>
@@ -49,6 +49,16 @@ $this->load->view('admin/layouts/sidebar');
                     <div class="col-md-4 mb-3">
                         <label class="form-label small fw-semibold">Rack / Shelf Location</label>
                         <input type="text" name="shelf_location" class="form-control" placeholder="e.g. Rack A-1" value="<?= set_value('shelf_location', $book ? $book->shelf_location : '') ?>">
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label small fw-semibold">Book Cover Image (JPG, PNG, WEBP)</label>
+                        <input type="file" name="cover_image" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        <?php if ($book && !empty($book->cover_image)): ?>
+                            <div class="mt-2 d-flex align-items-center gap-2">
+                                <img src="<?= base_url('uploads/book_covers/' . $book->cover_image) ?>" alt="Current Cover" style="width:48px;height:62px;object-fit:cover;border-radius:4px;border:1px solid #dee2e6;">
+                                <small class="text-muted">Current cover image (upload a new file to replace)</small>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
 

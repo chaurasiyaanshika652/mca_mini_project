@@ -36,11 +36,11 @@
             <div class="col-md-3">
                 <h5>Contact Information</h5>
                 <p><i class="fas fa-map-marker-alt gold-text me-2"></i>
-                    <?= html_escape($library['address'] ?? '') ?></p>
+                    <?= html_escape($library['address'] ?? 'Alambhagh, Lucknow') ?></p>
                 <p><i class="fas fa-envelope gold-text me-2"></i>
-                    <?= html_escape($library['email'] ?? '') ?></p>
+                    <?= html_escape($library['email'] ?? 'smartlibrary@gmail.com') ?></p>
                 <p><i class="fas fa-phone gold-text me-2"></i>
-                    <?= html_escape($library['phone'] ?? '') ?></p>
+                    <?= html_escape($library['phone'] ?? '+91-9999999999') ?></p>
             </div>
 
         </div>
